@@ -1,0 +1,72 @@
+﻿@model Milestone3.Models.GameBoardModel
+
+<Link rel="stylesheet" href="~/css/minesweeper.css" />
+
+<form asp-action="CellClick">
+
+    <div id="stopwatchContainer" style="display:none">
+        <p><strong>Time Elapsed: </strong><span id="stopwatch"></span></p>
+        <input type="hidden" id="internalStopwatchTime" name="internalStopwatchTime" />
+    </div>
+
+    <div class="container" id="gameBoard">
+        @Html.Partial("_GameBoard", Model)
+    </div>
+</form>
+
+<script src="/js/timer.js"></script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    firstMove = "True";
+
+    $(document).ready(function () {
+        // LEFT CLICK
+        $(document).on("click", ".game-cell button", function (e) {
+            e.preventDefault();
+            var cellId = $(this).val();
+            var elapsedTime = $("#internalStopwatchTime").val();
+            $.ajax({
+                type: "POST",
+                url: "/Minesweeper/CellLeftClick",
+                data: { id: cellId, internalStopwatchTime: elapsedTime },
+                success: function (data) {
+                    var gameBoardDiv = $("#gameBoard");
+                    gameBoardDiv.html(data);
+
+                    if ($("#firstMove").text() !== firstMove) {
+                        $("#stopwatchContainer").css("display", "block");
+                        firstMove = $("#firstMove").text();
+                        startStopwatch();
+                    }
+
+                    if ($("#gameFinished").text() === "True") {
+                        stopStopwatch();
+                        $("#stopwatchContainer").css("display", "none");
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("An error occurred: " + error);
+                }
+            });
+        });
+
+        // RIGHT CLICK
+        $(document).on("contextmenu", ".game-cell button", function (e) {
+            e.preventDefault();
+            var cellId = $(this).val();
+            $.ajax({
+                type: "POST",
+                url: "/Minesweeper/CellRightClick",
+                data: { id: cellId },
+                success: function (data) {
+                    var gameCellDiv = $(".game-cell[data-id='" + cellId + "']");
+                    gameCellDiv.html(data);
+                },
+                error: function (xhr, status, error) {
+                    console.error("An error occurred: " + error);
+                }
+            });
+        });
+    });
+</script>
