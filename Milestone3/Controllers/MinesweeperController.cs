@@ -42,19 +42,19 @@ namespace Milestone3.Controllers
         }
 
         // user must be logged in to access; will be redirected to login page otherwise
-        //[SessionCheckFilter]
+        [SessionCheckFilter]
         public IActionResult Index()
         {
             return View();
         }
 
-        //[SessionCheckFilter]
+        [SessionCheckFilter]
         public IActionResult StartGame()
         {
             return View("Index");
         }
 
-        //[SessionCheckFilter]
+        [SessionCheckFilter]
         public IActionResult NewGame(GameSettingsModel gameSettings)
         {
             if (gameSettings == null)
@@ -83,7 +83,7 @@ namespace Milestone3.Controllers
             return RedirectToAction("MineSweeperBoard");
         }
 
-        //[SessionCheckFilter]
+        [SessionCheckFilter]
         [GameCheckFilter]
         public IActionResult NewGameSameSettings()
         {
@@ -102,7 +102,7 @@ namespace Milestone3.Controllers
             return RedirectToAction("MineSweeperBoard");
         }
 
-        //[SessionCheckFilter]
+        [SessionCheckFilter]
         [GameCheckFilter]
         public IActionResult MineSweeperBoard()
         {
@@ -116,7 +116,7 @@ namespace Milestone3.Controllers
             return View(gameBoard);
         }
 
-        //[SessionCheckFilter]
+        [SessionCheckFilter]
         [GameCheckFilter]
         public IActionResult CellLeftClick(string id, int internalStopwatchTime)
         {
@@ -159,7 +159,7 @@ namespace Milestone3.Controllers
             return PartialView("_GameBoard", gameBoard);
         }
 
-        //[SessionCheckFilter]
+        [SessionCheckFilter]
         [GameCheckFilter]
         public IActionResult CellRightClick(string id)
         {
